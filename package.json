@@ -1,0 +1,57 @@
+{
+  "name": "@prokizzle/givebutter-sdk",
+  "version": "0.1.0",
+  "description": "Unofficial typed client for the Givebutter API: retries, timeouts, classified errors, pagination, and idempotent webhook setup.",
+  "license": "MIT",
+  "author": "Nick Prokesch",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prokizzle/givebutter-sdk.git"
+  },
+  "homepage": "https://github.com/prokizzle/givebutter-sdk#readme",
+  "bugs": "https://github.com/prokizzle/givebutter-sdk/issues",
+  "keywords": [
+    "givebutter",
+    "fundraising",
+    "nonprofit",
+    "donations",
+    "tickets",
+    "webhooks",
+    "api-client",
+    "sdk"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
