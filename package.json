@@ -1,6 +1,6 @@
 {
   "name": "@prokizzle/givebutter-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial typed client for the Givebutter API: retries, timeouts, classified errors, pagination, and idempotent webhook setup.",
   "license": "MIT",
   "author": "Nick Prokesch",
