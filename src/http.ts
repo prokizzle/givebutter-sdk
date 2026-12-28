@@ -31,7 +31,8 @@ export interface TransportOptions {
 const RETRY_AFTER_CAP_MS = 30_000;
 
 export class Transport {
-  private readonly options: Required<Omit<TransportOptions, "onResponse">> & Pick<TransportOptions, "onResponse">;
+  private readonly options: Required<Omit<TransportOptions, "onResponse" | "fetch">> &
+    Pick<TransportOptions, "onResponse" | "fetch">;
 
   constructor(options: TransportOptions) {
     if (!options.apiKey) throw new GivebutterApiError("Givebutter API key is empty", 0, "auth");
@@ -40,7 +41,6 @@ export class Transport {
       timeoutMs: 15_000,
       maxRateLimitRetries: 3,
       maxServerRetries: 1,
-      fetch: globalThis.fetch,
       ...options,
     };
   }
@@ -112,7 +112,9 @@ export class Transport {
     };
     if (body !== undefined) headers["Content-Type"] = "application/json";
     try {
-      return await this.options.fetch(`${this.options.baseUrl}${path}`, {
+      // The global fetch is read per call, so a polyfill or test spy installed later still applies.
+      const doFetch = this.options.fetch ?? globalThis.fetch;
+      return await doFetch(`${this.options.baseUrl}${path}`, {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),

@@ -46,6 +46,8 @@ Responses are validated with [zod](https://zod.dev) and unknown fields are kept,
 | Transactions | `listTransactions` (`updatedSince`), `getTransaction` |
 | Webhooks | `listWebhooks`, `listAllWebhooks`, `getWebhook`, `createWebhook`, `updateWebhook`, `listWebhookActivities` |
 
+For an endpoint or query parameter not wrapped here, `gb.request(method, path, zodSchema, body?)` sends it with the same auth, retries, timeout and errors.
+
 Options: `baseUrl`, `timeoutMs`, `maxRateLimitRetries`, `maxServerRetries`, `fetch`, and `onResponse` (called after every HTTP response, for logging).
 
 ## Webhooks

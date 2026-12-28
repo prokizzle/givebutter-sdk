@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
 import {
   ensureWebhook,
@@ -86,6 +87,23 @@ describe("transport", () => {
     const { gb, calls } = client([], { readonly: true });
     await expect(gb.updateDiscountCode(1, 2, { active: false })).rejects.toMatchObject({ code: "readonly" });
     expect(calls).toHaveLength(0);
+  });
+
+  it("exposes request() for unwrapped endpoints, honouring readonly", async () => {
+    const { gb, calls } = client([{ body: { data: [] } }]);
+    const schema = z.object({ data: z.array(z.unknown()) });
+    await expect(gb.request("GET", "/transactions?limit=50&after=t9", schema)).resolves.toEqual({ data: [] });
+    expect(calls[0]?.url).toBe("https://api.givebutter.com/v1/transactions?limit=50&after=t9");
+    const ro = client([], { readonly: true });
+    await expect(ro.gb.request("POST", "/x", schema, {})).rejects.toMatchObject({ code: "readonly" });
+  });
+
+  it("uses the global fetch at call time when none is passed", async () => {
+    const gb = new GivebutterClient({ apiKey: "key" });
+    const spy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response(JSON.stringify({ data: [] })));
+    await gb.listWebhooks();
+    expect(spy).toHaveBeenCalledOnce();
+    spy.mockRestore();
   });
 
   it("parses Retry-After as seconds or a date, capped at 30 s", () => {

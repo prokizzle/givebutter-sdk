@@ -6,7 +6,7 @@ export {
   type WebhookInput,
 } from "./client.js";
 export { classifyStatus, GivebutterApiError, type GivebutterErrorCode } from "./errors.js";
-export { type ResponseInfo, retryAfterMs } from "./http.js";
+export { type HttpMethod, type ResponseInfo, retryAfterMs } from "./http.js";
 export {
   type Campaign,
   campaignSchema,

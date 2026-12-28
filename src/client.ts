@@ -177,6 +177,15 @@ export class GivebutterClient {
     return this.get(`/webhooks/${seg(webhookId)}/activities?${query}`, activityPage);
   }
 
+  /**
+   * Send any request with the client's auth, retries, timeout and error handling, for endpoints or
+   * query parameters this client does not wrap. `path` starts after `/v1`, e.g. `/transactions?limit=50`.
+   * Writes still honour `readonly`.
+   */
+  async request<T>(method: HttpMethod, path: string, schema: z.ZodType<T>, body?: unknown): Promise<T> {
+    return method === "GET" ? this.get(path, schema) : this.write(method, path, schema, body);
+  }
+
   // Internals
 
   private get<T>(path: string, schema: z.ZodType<T>): Promise<T> {
